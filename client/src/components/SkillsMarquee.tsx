@@ -1,18 +1,19 @@
 interface Skill {
-  icon?: string
-  iconText?: string
+  icon?: string       // devicon class
+  imgSrc?: string     // external image URL
+  iconText?: string   // text badge fallback
   label: string
 }
 
 const skills: Skill[] = [
   // Web3 / Blockchain
   { icon: "devicon-solidity-plain", label: "Solidity" },
-  { iconText: "⚒", label: "Foundry" },
-  { iconText: "🪄", label: "Hardhat" },
+  { imgSrc: "https://cdn.simpleicons.org/hardhat/ffffff", label: "Hardhat" },
+  { iconText: "FRY", label: "Foundry" },
   { icon: "devicon-ethereum-original", label: "Ethereum" },
-  { iconText: "W", label: "wagmi" },
-  { iconText: "V", label: "viem" },
-  { iconText: "E", label: "ethers.js" },
+  { iconText: "WGM", label: "wagmi" },
+  { iconText: "VEM", label: "viem" },
+  { iconText: "ETH", label: "ethers.js" },
   // Frontend
   { icon: "devicon-react-original", label: "React" },
   { icon: "devicon-typescript-plain", label: "TypeScript" },
@@ -50,11 +51,20 @@ const SkillsMarquee = () => {
                 className={`${skill.icon} text-text-strong text-[40px] md:text-[48px]
                   group-hover:text-brand transition-colors duration-300`}
               />
+            ) : skill.imgSrc ? (
+              <img
+                src={skill.imgSrc}
+                alt={skill.label}
+                className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] object-contain
+                  opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+              />
             ) : (
-              <span className="text-text-strong text-[32px] md:text-[40px] font-mono font-bold leading-none
-                group-hover:text-brand transition-colors duration-300">
+              <div className="flex items-center justify-center w-[40px] h-[40px] md:w-[48px] md:h-[48px]
+                border border-text-muted/40 rounded
+                text-text-strong text-[11px] md:text-[12px] font-mono font-bold tracking-widest
+                group-hover:text-brand group-hover:border-brand transition-colors duration-300">
                 {skill.iconText}
-              </span>
+              </div>
             )}
             <span className="text-text-muted text-[12px] tracking-wider uppercase
               group-hover:text-brand transition-colors duration-300">
