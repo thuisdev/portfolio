@@ -24,19 +24,19 @@ const About = () => {
               {/* Right */}
               <div className="text-left space-y-6">
                 <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                  I'm Adrian Thuis, a Salzburg-based full stack developer transitioning from hospitality into Web3 engineering. After years of managing high-pressure environments as a bartender, I found that the same skills that make a great host – problem-solving under pressure, reading people, and delivering results – translate directly into building great software.
+                  I'm Adrian Thuis, a Smart Contract and dApp developer based in Barcelona. I started coding in 2025, went through Metana's Full Stack Web3 Bootcamp, and now I specialize in EVM development and tokenomics.
                 </p>
                 <br />
                 <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                  Currently enrolled in Metana's Full Stack Web3 Bootcamp, I've gone from zero coding experience to building full stack applications. My focus is on clean architecture, reusable components, and shipping things that actually work.
+                  Before writing Solidity, I spent years managing high-pressure environments as a bar manager — and I brought the same instincts into Web3: stay calm, execute fast, put the user first. As Crypto Integration Manager at oneBanking, I designed the tokenomics and launch strategy for a crypto banking product — covering token supply, vesting schedules, emissions, utility, and chain selection.
                 </p>
                 <br />
                 <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                  The same skills that made me good behind the bar – staying calm under pressure, reading situations fast, and always putting the end user first – are the same ones I bring to every project I build.
+                  My flagship project is nexum — a decentralized freelance marketplace with on-chain escrow, dispute resolution, and job reviews secured entirely by smart contracts. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
                 </p>
                 <br />
                 <p className="text-[16px] leading-relaxed lg:text-[18px]">
-                  I'm actively looking for a Junior Developer role where I can contribute from day one, keep learning fast, and be part of a team building something meaningful. If that sounds like a fit, let's talk.
+                  I'm looking for a remote Web3 role in smart contract development, dApp engineering, or DeFi. If you're building something on-chain, let's talk.
                 </p>
               </div>
 
