@@ -1,5 +1,7 @@
 export type Project = {
   title: string
+  cardTitle: string
+  cardSubtitle: string
   summary: string
   bullets: string[]
   tags: string[]
@@ -13,6 +15,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Autocompounding ERC-4626 Vault – Staking Yield System",
+    cardTitle: "ERC-4626 Vault",
+    cardSubtitle: "Staking Yield System",
     summary: "Same design as Frax's frxETH/sfrxETH: deposit NXM, receive wNXM 1:1, stake it in an ERC-4626 vault for yield-bearing aNXM shares.",
     bullets: [
       "Five contracts incl. Synthetix-style staking; harvests are re-staked and streamed into the vault over 7 days to stop just-in-time deposits.",
@@ -30,6 +34,8 @@ export const projects: Project[] = [
   },
   {
     title: "nexum – Freelance Marketplace with Milestone Escrow",
+    cardTitle: "nexum",
+    cardSubtitle: "Milestone Escrow",
     summary: "Clients fund work in milestones and freelancers are paid on approval.",
     bullets: [
       "Dispute flow with an arbiter dashboard that splits locked funds; role-based access for client, freelancer, arbiter and admin.",
@@ -49,6 +55,8 @@ export const projects: Project[] = [
   },
   {
     title: "Participation DAO – Governance with Earned Voting Power",
+    cardTitle: "Participation DAO",
+    cardSubtitle: "Earned Voting Power",
     summary: "Non-transferable ERC20Votes token earned through participation, capped per user and epoch against whales.",
     bullets: [
       "OpenZeppelin Governor + TimelockController; the timelock owns the treasury and all admin roles.",
@@ -66,6 +74,8 @@ export const projects: Project[] = [
   },
   {
     title: "Onchain Game Economy – Upgradeable ERC-1155 Crafting System",
+    cardTitle: "Onchain Game Economy",
+    cardSubtitle: "ERC-1155 Crafting",
     summary: "Players buy in-game currency with ETH, spend it on materials and craft unique items that burn the recipe.",
     bullets: [
       "UUPS proxy upgraded live on Sepolia from V1 to V2 with all balances, recipes and prices preserved.",
@@ -82,6 +92,8 @@ export const projects: Project[] = [
   },
   {
     title: "Layer 2 Deployments – ZKsync, Starknet & LayerZero",
+    cardTitle: "Layer 2 Deployments",
+    cardSubtitle: "ZKsync & Starknet",
     summary: "The same skills on three different stacks.",
     bullets: [
       "ERC-20 deployed and verified on ZKsync Era Sepolia; Cairo contract and own account contract on Starknet Sepolia.",
@@ -99,6 +111,8 @@ export const projects: Project[] = [
   },
   {
     title: "Time-Locked Wallet – Reentrancy-Safe ETH Vesting",
+    cardTitle: "Time-Locked Wallet",
+    cardSubtitle: "ETH Vesting",
     summary: "Lock ETH for a beneficiary until an unlock time, with batch claims and a 0.5% protocol fee.",
     bullets: [
       "Checks-effects-interactions plus ReentrancyGuard; storage packing from 5 to 3 slots.",

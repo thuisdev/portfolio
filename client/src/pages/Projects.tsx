@@ -12,11 +12,19 @@ const Projects = () => {
         <div className="relative z-10">
           <div className="md:max-w-225 md:mx-auto lg:max-w-300 xl:max-w-full">
             <h2 className="font-display text-text-strong text-[32px] md:text-[40px] lg:text-[44px] font-semibold mb-10  md:mb-15">Projects</h2>
-            <ul className="grid grid-cols-1 items-stretch gap-8 text-left md:grid-cols-2 md:gap-10 xl:grid-cols-3">
+            <ul className="text-left grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:grid-cols-[repeat(auto-fit,368px)] justify-center gap-10">
               {projects.map((project) => (
-                <li key={project.github} className="min-w-0">
-                  <ProjectCard project={project} />
-                </li>
+                <ProjectCard
+                  key={project.github}
+                  projectImgSrc={project.image}
+                  projectDemoLink={project.demo ?? project.github}
+                  projectTitle={project.cardTitle}
+                  projectTitle2={project.cardSubtitle}
+                  projectPrvText={project.summary}
+                  projectTech={project.tags}
+                  projectGithubUrl={project.github}
+                  terminal={project.terminal}
+                />
               ))}
             </ul>
           </div>
