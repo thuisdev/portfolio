@@ -24,19 +24,23 @@ const ProjectCard = ({ projectGithubUrl, projectPrvText, projectTitle, projectTi
                         hover:shadow-[4px_4px_0_0_white]
                         has-[.preview:hover]:shadow-none">
 
-            <div className="preview h-[200px] w-[200px] bg-black border border-white overflow-hidden
+            <a
+                href={projectDemoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={projectDemoLink === projectGithubUrl ? projectTitle : `${projectTitle} live demo`}
+                className="preview block h-[200px] w-[200px] bg-black border border-white overflow-hidden cursor-pointer
                             transition-shadow duration-300
                             hover:shadow-[4px_4px_0_0_white] mr-5">
 
                 {showImage && projectImgSrc ? (
-                    <a href={projectDemoLink} target="_blank" rel="noopener noreferrer">
-                        <img
-                            src={projectImgSrc}
-                            alt="Project Preview"
-                            onError={() => setShowImage(false)}
-                            className="h-full w-full object-cover"
-                        />
-                    </a>
+                    <img
+                        src={projectImgSrc}
+                        alt=""
+                        aria-hidden="true"
+                        onError={() => setShowImage(false)}
+                        className="h-full w-full object-cover"
+                    />
                 ) : (
                     <div className="flex h-full w-full flex-col justify-center gap-1 bg-black p-3 text-left font-mono text-[11px] leading-relaxed">
                         {terminal?.map(([label, value]) => (
@@ -48,7 +52,7 @@ const ProjectCard = ({ projectGithubUrl, projectPrvText, projectTitle, projectTi
                         ))}
                     </div>
                 )}
-            </div>
+            </a>
             <h3 className="font-display text-[24px] font-semibold text-text-strong  mt-4 mb-4
                             transition-transform duration-300
                             group-hover:translate-y-0.5 line-clamp-2">

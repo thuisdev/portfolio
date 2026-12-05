@@ -33,7 +33,7 @@ const About = () => {
                 </p>
                 <br />
                 <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                  My flagship project is nexum, a freelance marketplace with milestone escrow: clients fund each milestone up front and freelancers are paid on approval, with a dispute flow and an arbiter dashboard. The MVP is live; the Solidity escrow contract that will replace the backend escrow 1:1 is in development. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
+                  My flagship project is nexum — a decentralized freelance marketplace with milestone escrow, dispute resolution, and job reviews. Right now I'm writing the escrow smart contract for it. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
                 </p>
                 <br />
                 <p className="text-[16px] leading-relaxed lg:text-[18px]">
