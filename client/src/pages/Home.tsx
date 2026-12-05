@@ -91,7 +91,7 @@ const Home = () => {
           <h2 className="font-display text-text-strong text-[32px] md:text-[40px] lg:text-[44px] font-semibold mb-10  md:mb-15">Featured Projects</h2>
           {/* <!-- Project Card --> */}
           <ul className="text-left grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:grid-cols-[repeat(auto-fit,368px)] justify-center gap-10">
-            {projects.slice(0, 3).map((project) => (
+            {projects.slice(0, 4).map((project) => (
               <ProjectCard
                 key={project.github}
                 projectImgSrc={project.image}
@@ -193,7 +193,7 @@ const Home = () => {
               </p>
               <br />
               <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                My flagship project is nexum, a freelance marketplace with milestone escrow: clients fund each milestone up front and freelancers are paid on approval, with a dispute flow and an arbiter dashboard. The MVP is live; the Solidity escrow contract that will replace the backend escrow 1:1 is in development. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
+                My flagship project is nexum — a decentralized freelance marketplace with milestone escrow, dispute resolution, and job reviews. Right now I'm writing the escrow smart contract for it. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
               </p>
               <br />
               <p className="text-[16px] leading-relaxed lg:text-[18px]">
