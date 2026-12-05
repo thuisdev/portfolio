@@ -1,118 +1,75 @@
 import { useEffect, useState } from "react"
-import type { Project } from "../data/projects"
 
-type ProjectCardProps = {
-  project: Project
+interface ProjectCardProps {
+    projectImgSrc?: string
+    projectDemoLink: string
+    projectTitle: string
+    projectTitle2: string
+    projectPrvText: string
+    projectTech: string[]
+    projectGithubUrl: string
+    terminal?: [string, string][]
 }
 
-const TerminalPanel = ({ lines }: { lines: [string, string][] }) => {
-  return (
-    <div className="flex h-full w-full flex-col bg-black p-4 text-left font-mono text-[12px] leading-relaxed md:text-[13px]">
-      <div className="mb-3 flex gap-1.5" aria-hidden="true">
-        <span className="h-2 w-2 rounded-full bg-white/25" />
-        <span className="h-2 w-2 rounded-full bg-white/25" />
-        <span className="h-2 w-2 rounded-full bg-white/25" />
-      </div>
-      {lines.map(([label, value]) => (
-        <p key={label} className="text-text-muted">
-          <span className="text-text-strong">{label}</span>
-          <span className="text-white/35"> → </span>
-          <span className="text-text-body">{value}</span>
-        </p>
-      ))}
-    </div>
-  )
-}
+const ProjectCard = ({ projectGithubUrl, projectPrvText, projectTitle, projectTitle2, projectImgSrc, projectTech, projectDemoLink, terminal }: ProjectCardProps) => {
+    const [showImage, setShowImage] = useState(Boolean(projectImgSrc))
 
-const ProjectCard = ({ project }: ProjectCardProps) => {
-  const [imageSrc, setImageSrc] = useState<string | null>(null)
+    useEffect(() => {
+        setShowImage(Boolean(projectImgSrc))
+    }, [projectImgSrc])
 
-  useEffect(() => {
-    if (!project.image) {
-      setImageSrc(null)
-      return
-    }
+    return (
+        <article className="group flex flex-col mx-auto pl-4 pr-4 pt-4 pb-5 md:pr-5 md:pl-5 md:pt-5 md:pb-6 w-full max-w-[360px] md:max-w-[368px] md:w-[368px] h-[500px] md:h-[508px] bg-white/[0.02] border border-white
+                        transition-shadow duration-300
+                        hover:shadow-[4px_4px_0_0_white]
+                        has-[.preview:hover]:shadow-none">
 
-    let active = true
-    const img = new Image()
-    img.onload = () => {
-      if (active) setImageSrc(project.image ?? null)
-    }
-    img.onerror = () => {
-      if (active) setImageSrc(null)
-    }
-    img.src = project.image
+            <div className="preview h-[200px] w-[200px] bg-black border border-white overflow-hidden
+                            transition-shadow duration-300
+                            hover:shadow-[4px_4px_0_0_white] mr-5">
 
-    return () => {
-      active = false
-    }
-  }, [project.image])
+                {showImage && projectImgSrc ? (
+                    <a href={projectDemoLink} target="_blank" rel="noopener noreferrer">
+                        <img
+                            src={projectImgSrc}
+                            alt="Project Preview"
+                            onError={() => setShowImage(false)}
+                            className="h-full w-full object-cover"
+                        />
+                    </a>
+                ) : (
+                    <div className="flex h-full w-full flex-col justify-center gap-1 bg-black p-3 text-left font-mono text-[11px] leading-relaxed">
+                        {terminal?.map(([label, value]) => (
+                            <p key={label} className="text-text-muted">
+                                <span className="text-text-strong">{label}</span>
+                                <span className="text-white/35"> → </span>
+                                {value}
+                            </p>
+                        ))}
+                    </div>
+                )}
+            </div>
+            <h3 className="font-display text-[24px] font-semibold text-text-strong  mt-4 mb-4
+                            transition-transform duration-300
+                            group-hover:translate-y-0.5 line-clamp-2">
+                {projectTitle}<br />{projectTitle2}
+            </h3>
+            <p className="text-[14px] text-text-muted mb-3 line-clamp-3 ">{projectPrvText}</p>
 
-  return (
-    <article className="group flex h-full flex-col border border-white bg-white/[0.02] p-4 transition-shadow duration-300 hover:shadow-[4px_4px_0_0_white] md:p-5">
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block text-left"
-      >
-        <div className="h-[168px] overflow-hidden border border-white bg-black md:h-[188px]">
-          {imageSrc ? (
-            <img
-              src={imageSrc}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <TerminalPanel lines={project.terminal} />
-          )}
-        </div>
-
-        <h3 className="mt-4 font-display text-[22px] font-semibold leading-tight text-text-strong md:text-[24px]">
-          {project.title}
-        </h3>
-        <p className="mt-3 w-fit border border-border-default px-2 py-1 font-mono text-[10px] tracking-widest text-text-muted uppercase md:text-[11px]">
-          {project.badge}
-        </p>
-        <p className="mt-3 text-[14px] leading-relaxed text-text-muted">{project.summary}</p>
-        <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[13px] leading-snug text-text-body">
-          {project.bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
-          ))}
-        </ul>
-      </a>
-
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {project.tags.map((tag) => (
-          <li key={tag} className="border border-white/25 px-2 py-0.5 font-mono text-[11px] text-text-strong/80">
-            {tag}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-auto flex flex-wrap gap-2 pt-5">
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block rounded-full border border-white px-4 py-2 text-[14px] text-text-strong transition-colors duration-300 hover:bg-white hover:text-black"
-        >
-          GitHub
-        </a>
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-full bg-white px-4 py-2 text-[14px] font-medium text-black transition-colors duration-300 hover:bg-white/90"
-          >
-            Live demo
-          </a>
-        )}
-      </div>
-    </article>
-  )
+            {/* Hover */}
+            <div className="opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 mt-auto">
+                <p className="text-[14px] text-text-muted [@media(hover:none)]:opacity-100">Made with</p>
+                <ul className="text-[12px] text-black bg-white mb-4 flex gap-1 px-2 py-[2px] w-fit max-w-full line-clamp-1 [@media(hover:none)]:opacity-100">
+                    {projectTech.map((tech, index) => (
+                        <li key={tech}>
+                            {tech}{index < projectTech.length - 1 ? ',' : ''}
+                        </li>
+                    ))}
+                </ul>
+                <a className="font-display text-text-strong text-[16px] [@media(hover:none)]:opacity-100" href={projectGithubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </article>
+    )
 }
 
 export default ProjectCard

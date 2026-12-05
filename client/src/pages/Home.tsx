@@ -9,7 +9,6 @@ import SkillsMarquee from "../components/SkillsMarquee"
 import { projects } from "../data/projects.ts"
 import type { Blog } from "../types/models"
 import { SITE } from "../config/site"
-import DownloadCv from "../components/DownloadCv"
 import SocialLinks from "../components/SocialLinks"
 
 const heroHeaders = [
@@ -91,11 +90,19 @@ const Home = () => {
         <div className="md:max-w-225 md:mx-auto lg:max-w-300 xl:max-w-full">
           <h2 className="font-display text-text-strong text-[32px] md:text-[40px] lg:text-[44px] font-semibold mb-10  md:mb-15">Featured Projects</h2>
           {/* <!-- Project Card --> */}
-          <ul className="grid grid-cols-1 items-stretch gap-8 text-left md:grid-cols-2 md:gap-10 xl:grid-cols-3">
+          <ul className="text-left grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:grid-cols-[repeat(auto-fit,368px)] justify-center gap-10">
             {projects.slice(0, 3).map((project) => (
-              <li key={project.github} className="min-w-0">
-                <ProjectCard project={project} />
-              </li>
+              <ProjectCard
+                key={project.github}
+                projectImgSrc={project.image}
+                projectDemoLink={project.demo ?? project.github}
+                projectTitle={project.cardTitle}
+                projectTitle2={project.cardSubtitle}
+                projectPrvText={project.summary}
+                projectTech={project.tags}
+                projectGithubUrl={project.github}
+                terminal={project.terminal}
+              />
             ))}
           </ul>
           <div className="text-center mt-8 md:mt-12">
@@ -208,7 +215,6 @@ const Home = () => {
           <h2 className="font-inria text-text-strong text-[32px] leading-tight mb-5 text-left tracking-[2px]">
             Let's make it happen.
           </h2>
-          <DownloadCv className="mb-6" />
 
           <div className="flex md:flex-row md:items-start justify-between items-end gap-8">
 
@@ -259,7 +265,6 @@ const Home = () => {
             <h2 className="font-inria text-text-strong text-[24px] lg:text-[28px] leading-tight text-left tracking-[2px]">
               Let's make it <br />happen.
             </h2>
-            <DownloadCv className="mt-6" />
           </div >
 
           {/* <!-- 2 --> */}

@@ -11,7 +11,7 @@ const DownloadCv = ({ className = "" }: DownloadCvProps) => {
       download
       target="_blank"
       rel="noopener"
-      className={`inline-block text-[13px] sm:text-[16px] text-brand/50 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-brand/50 font-medium transition-all duration-300 hover:border-brand hover:bg-brand/5 ${className}`}
+      className={`inline-block text-[13px] sm:text-[16px] text-text-strong px-4 py-1.5 sm:py-2 rounded-full border border-white bg-transparent font-medium transition-all duration-300 hover:bg-white hover:text-black ${className}`}
     >
       Download CV
     </a>
