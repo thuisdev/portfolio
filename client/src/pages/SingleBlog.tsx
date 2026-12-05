@@ -2,6 +2,8 @@ import { useParams, Link } from "react-router-dom"
 import { useState, useEffect } from "react"
 import { getBlogById } from "../api/blogs"
 import type { Blog } from "../types/models"
+import { SITE } from "../config/site"
+import { usableImageSrc } from "../utils/imageSrc"
 
 const SingleBlog = () => {
   const { id } = useParams()
@@ -9,6 +11,7 @@ const SingleBlog = () => {
   const [blog, setBlog] = useState<Blog | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [headerImage, setHeaderImage] = useState<string | null>(null)
 
   useEffect(() => {
     const initBlog = async () => {
@@ -25,14 +28,45 @@ const SingleBlog = () => {
     initBlog()
   }, [id])
 
+  useEffect(() => {
+    const next = usableImageSrc(blog?.blog_img_src)
+    if (!next) {
+      setHeaderImage(null)
+      return
+    }
+
+    let active = true
+    const img = new Image()
+    img.onload = () => {
+      if (active) setHeaderImage(next)
+    }
+    img.onerror = () => {
+      if (active) setHeaderImage(null)
+    }
+    img.src = next
+
+    return () => {
+      active = false
+    }
+  }, [blog?.blog_img_src])
+
+  useEffect(() => {
+    if (!blog?.title) return
+    const previous = document.title
+    document.title = `${blog.title} – ${SITE.name}`
+    return () => {
+      document.title = previous
+    }
+  }, [blog?.title])
+
   return (
     <>
       <article>
         <header className="text-left px-5 py-7 bg-cover bg-center bg-no-repeat h-70 md:h-100 lg:h-150 relative flex flex-col justify-between"
           style={{
-            backgroundImage: blog?.blog_img_src
-              ? `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${encodeURI(blog.blog_img_src)}')`
-              : 'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5))'
+            backgroundImage: headerImage
+              ? `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${encodeURI(headerImage)}')`
+              : 'linear-gradient(180deg, #18181B 0%, #000000 100%)'
           }}>
           <Link to="/blogs"
             className="text-[16px] text-text-muted hover:text-white transition-colors duration-300">
@@ -50,7 +84,7 @@ const SingleBlog = () => {
             <p className="text-text-muted text-[12px] lg:text-[13px] mt-6">#METANA #WEB3 #DEV</p>
 
             <p className="text-text-muted text-[12px] lg:text-[13px] text-right">Written by <br />
-              <span className="text-white text-[14px] lg:text-[15px]">Blanca Luci</span></p>
+              <span className="text-white text-[14px] lg:text-[15px]">Adrian Thuis</span></p>
           </div>
         </header>
         <div className="px-5 py-7 text-left">

@@ -16,7 +16,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "chromedriver": "^148.0.3",
+    "chromedriver": "^158.0.2",
     "selenium-webdriver": "^4.44.0"
   },
   "devDependencies": {

@@ -4,6 +4,7 @@ const app = express();
 const morgan = require('morgan');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 const helmet = require('helmet')
 const rateLimit = require('express-rate-limit')
 
@@ -30,10 +31,37 @@ app.use("/api/users", userRouter);
 app.use("/api/blogs", blogsRouter);
 app.use("/api/auth", authRouter)
 
-if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.join(__dirname, '..', 'client', 'dist')))
+const cvCandidates = [
+    path.join(__dirname, '..', 'client', 'dist', 'Adrian_Thuis_CV.pdf'),
+    path.join(__dirname, '..', 'client', 'public', 'Adrian_Thuis_CV.pdf'),
+]
 
-    app.get('*', (req, res) => res.sendFile(path.join(__dirname, '..', 'client', 'dist', 'index.html')))
+app.get('/Adrian_Thuis_CV.pdf', (req, res) => {
+    const file = cvCandidates.find((candidate) => fs.existsSync(candidate))
+    if (!file) {
+        return res.status(404).type('text/plain').send('Not found')
+    }
+    res.type('application/pdf')
+    res.sendFile(file)
+})
+
+if (process.env.NODE_ENV === 'production') {
+    const distDir = path.join(__dirname, '..', 'client', 'dist')
+
+    app.use(express.static(distDir, {
+        setHeaders(res, filePath) {
+            if (path.extname(filePath).toLowerCase() === '.pdf') {
+                res.setHeader('Content-Type', 'application/pdf')
+            }
+        },
+    }))
+
+    app.get('*', (req, res) => {
+        if (path.extname(req.path)) {
+            return res.status(404).type('text/plain').send('Not found')
+        }
+        res.sendFile(path.join(distDir, 'index.html'))
+    })
 }
 
 module.exports = app

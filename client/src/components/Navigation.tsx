@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom"
 import { useAuth } from "../context/AuthProvider";
 import { useState, useEffect } from "react";
+import DownloadCv from "./DownloadCv";
 
 const Navigation = () => {
   const { isLoggedIn, logout } = useAuth();
@@ -45,31 +46,23 @@ const Navigation = () => {
           : 'bg-transparent border-b border-transparent backdrop-blur-none'
         }`}
     >
-      <Link to="/" className="font-display font-bold text-[20px] p-[19px] hover:text-brand/50 transition-colors duration-300 inline-block cursor-pointer">
+      <Link to="/" className="font-display font-bold text-[20px] px-4 sm:p-[19px] py-[19px] hover:text-brand/50 transition-colors duration-300 inline-block cursor-pointer">
         ΛT
       </Link>
 
-      <div>
-        {isLoggedIn ? (
+      <div className="flex items-center gap-1.5 sm:gap-3 pr-3 sm:pr-5">
+        {isLoggedIn && (
           <>
-            <Link to="/profile" className="inline-block text-[16px] text-text-muted px-2 sm:px-4 py-2 mr-2.5 sm:mr-4.75 transition-all duration-300 hover:text-white">
+            <Link to="/profile" className="inline-block text-[13px] sm:text-[16px] text-text-muted px-1.5 sm:px-3 py-2 transition-all duration-300 hover:text-white">
               Profile
             </Link>
-            <button onClick={logout} className="inline-block text-[16px] text-text-muted px-2 sm:px-4 py-2 mr-2.5 sm:mr-4.75 transition-all duration-300 hover:text-white">
+            <button onClick={logout} className="inline-block text-[13px] sm:text-[16px] text-text-muted px-1.5 sm:px-3 py-2 transition-all duration-300 hover:text-white">
               Logout
             </button>
           </>
-        ) : (
-          <>
-            <Link to="/login" className="inline-block text-[16px] text-text-muted px-2 sm:px-4 py-2 mr-2.5 sm:mr-4.75 transition-all duration-300 hover:text-white">
-              Login
-            </Link>
-            <Link to="/create-account" className="inline-block text-[16px] text-text-muted px-2 sm:px-4 py-2 mr-2.5 sm:mr-4.75 transition-all duration-300 hover:text-white">
-              Sign Up
-            </Link>
-          </>
         )}
-        <Link to="/contact" className="inline-block text-[16px] px-2 sm:px-4 py-2 mr-2.5 sm:mr-4.75 rounded-full
+        <DownloadCv />
+        <Link to="/contact" className="inline-block text-[13px] sm:text-[16px] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full
         bg-white text-black font-medium
         hover:bg-white/90 transition-all duration-300">
           Let's Talk

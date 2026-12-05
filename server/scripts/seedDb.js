@@ -21,7 +21,7 @@ const seedDb = async () => {
     );
 
     // Regular User
-    const regularUser = await createUser(
+    await createUser(
         "testuser",
         "Test User",
         "user@example.com",
@@ -29,44 +29,12 @@ const seedDb = async () => {
         "user"
     );
 
-    // Blogs
+    // Blog
     await createBlog(
-        "Getting Started with Web3",
-        "Web3 represents the next evolution of the internet. Built on blockchain technology...",
-        "An introduction to Web3 and why it matters for developers.",
-        "https://picsum.photos/800/400?random=1",
-        admin[0].user_id
-    );
-
-    await createBlog(
-        "Understanding PostgreSQL",
-        "Relational databases are the backbone of most web applications...",
-        "A beginner friendly guide to PostgreSQL.",
-        "https://picsum.photos/800/400?random=2",
-        admin[0].user_id
-    );
-
-    await createBlog(
-        "React vs Vanilla JS",
-        "React is powerful but not always necessary...",
-        "A practical comparison of React and vanilla JavaScript.",
-        "https://picsum.photos/800/400?random=3",
-        regularUser[0].user_id
-    );
-
-    await createBlog(
-        "Building REST APIs with Express",
-        "Express is one of the most popular Node.js frameworks...",
-        "A practical guide to building REST APIs.",
-        "https://picsum.photos/800/400?random=4",
-        regularUser[0].user_id
-    );
-
-    await createBlog(
-        "CSS vs Tailwind",
-        "Tailwind CSS has taken the frontend world by storm...",
-        "Comparing traditional CSS with utility-first Tailwind.",
-        "https://picsum.photos/800/400?random=5",
+        "Building nexum",
+        "nexum is the freelance marketplace I am building so payment does not depend on a handshake. A client creates a project, splits the work into milestones, and funds escrow before anyone starts. A freelancer is either invited to a private project or applies on the public job board. Each delivery is submitted against a milestone, and that slice of the budget is released only after the client approves it. If the two sides disagree, an arbiter can resolve the dispute instead of the funds sitting in limbo. The live app already runs that loop: auth and roles, projects and milestones, invites and applications, simulated escrow, file uploads, notifications, profiles, reviews, and an activity timeline. The stack is React, TypeScript, Node.js, Express, Prisma, and PostgreSQL. The next step replaces the simulated payout with an escrow contract on an Ethereum L2 testnet, so the same approve-then-pay rule holds on-chain. You can try it at https://nexum-gamma.vercel.app and read the code at https://github.com/thuisdev/nexum.",
+        "A freelance marketplace where each milestone is funded up front and paid only after the client approves the work.",
+        "",
         admin[0].user_id
     );
 
