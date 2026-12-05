@@ -8,7 +8,7 @@ interface Skill {
 const skills: Skill[] = [
   // Web3 / Blockchain
   { icon: "devicon-solidity-plain", label: "Solidity" },
-  { imgSrc: "https://cdn.simpleicons.org/hardhat/ffffff", label: "Hardhat" },
+  { imgSrc: "/icons/hardhat.svg", label: "Hardhat" },
   { iconText: "FRY", label: "Foundry" },
   { icon: "devicon-ethereum-original", label: "Ethereum" },
   { iconText: "WGM", label: "wagmi" },
@@ -46,26 +46,29 @@ const SkillsMarquee = () => {
             key={index}
             className="group flex flex-col items-center justify-center gap-3 mx-8 cursor-default select-none"
           >
-            {skill.icon ? (
-              <i
-                className={`${skill.icon} text-text-strong text-[40px] md:text-[48px]
-                  group-hover:text-brand transition-colors duration-300`}
-              />
-            ) : skill.imgSrc ? (
-              <img
-                src={skill.imgSrc}
-                alt={skill.label}
-                className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] object-contain
-                  opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-              />
-            ) : (
-              <div className="flex items-center justify-center w-[40px] h-[40px] md:w-[48px] md:h-[48px]
-                border border-text-muted/40 rounded
-                text-text-strong text-[11px] md:text-[12px] font-mono font-bold tracking-widest
-                group-hover:text-brand group-hover:border-brand transition-colors duration-300">
-                {skill.iconText}
-              </div>
-            )}
+            <div aria-hidden="true">
+              {skill.icon ? (
+                <i
+                  className={`${skill.icon} text-text-strong text-[40px] md:text-[48px]
+                    group-hover:text-brand transition-colors duration-300`}
+                />
+              ) : skill.imgSrc ? (
+                <span
+                  className="block w-[40px] h-[40px] md:w-[48px] md:h-[48px] bg-text-strong group-hover:bg-brand transition-colors duration-300"
+                  style={{
+                    WebkitMask: `url(${skill.imgSrc}) center / contain no-repeat`,
+                    mask: `url(${skill.imgSrc}) center / contain no-repeat`,
+                  }}
+                />
+              ) : (
+                <div className="flex items-center justify-center w-[40px] h-[40px] md:w-[48px] md:h-[48px]
+                  border border-text-muted/40 rounded
+                  text-text-strong text-[11px] md:text-[12px] font-mono font-bold tracking-widest
+                  group-hover:text-brand group-hover:border-brand transition-colors duration-300">
+                  {skill.iconText}
+                </div>
+              )}
+            </div>
             <span className="text-text-muted text-[12px] tracking-wider uppercase
               group-hover:text-brand transition-colors duration-300">
               {skill.label}

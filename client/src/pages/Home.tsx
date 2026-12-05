@@ -6,8 +6,11 @@ import { getAllBlogs } from "../api/blogs"
 import { AnimatePresence, motion } from "framer-motion"
 import BlockchainBackground from "../components/BlockchainBackground"
 import SkillsMarquee from "../components/SkillsMarquee"
-import { ProjectsData } from "../components/ProjectsData.tsx"
+import { projects } from "../data/projects.ts"
 import type { Blog } from "../types/models"
+import { SITE } from "../config/site"
+import DownloadCv from "../components/DownloadCv"
+import SocialLinks from "../components/SocialLinks"
 
 const heroHeaders = [
   "Hi, I am Adrian",
@@ -88,11 +91,22 @@ const Home = () => {
         <div className="md:max-w-225 md:mx-auto lg:max-w-300 xl:max-w-full">
           <h2 className="font-display text-text-strong text-[32px] md:text-[40px] lg:text-[44px] font-semibold mb-10  md:mb-15">Featured Projects</h2>
           {/* <!-- Project Card --> */}
-          <ul className="text-left grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] md:grid-cols-[repeat(auto-fit,368px)] justify-center gap-10">
-            {ProjectsData.map((project, index) => (
-              <ProjectCard key={index} {...project} />
+          <ul className="grid grid-cols-1 items-stretch gap-8 text-left md:grid-cols-2 md:gap-10 xl:grid-cols-3">
+            {projects.slice(0, 3).map((project) => (
+              <li key={project.github} className="min-w-0">
+                <ProjectCard project={project} />
+              </li>
             ))}
           </ul>
+          <div className="text-center mt-8 md:mt-12">
+            <Link
+              to="/projects"
+              className="inline-block text-[14px] md:text-[16px] px-6 py-2.5 rounded-full
+                          bg-white text-black font-medium
+                          hover:bg-white/90 transition-all duration-300">
+              View all projects
+            </Link>
+          </div>
         </div>
       </section >
 
@@ -164,15 +178,15 @@ const Home = () => {
             {/* Right */}
             <div className="text-left space-y-6">
               <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                I'm Adrian Thuis, a Smart Contract and dApp developer based in Barcelona. I started coding in 2025, went through Metana's Full Stack Web3 Bootcamp, and now I specialize in EVM development and tokenomics.
+                I'm {SITE.name}, a Smart Contract and dApp developer based in Austria. I started coding in 2025, went through Metana's Full Stack Web3 Bootcamp, and now I specialize in EVM development and tokenomics.
               </p>
               <br />
               <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                Before writing Solidity, I spent years managing high-pressure environments as a bar manager — and I brought the same instincts into Web3: stay calm, execute fast, put the user first. As Crypto Integration Manager at oneBanking, I designed the tokenomics and launch strategy for a crypto banking product — covering token supply, vesting schedules, emissions, utility, and chain selection.
+                Before writing Solidity, I spent years managing high-pressure environments as a bar manager — and I brought the same instincts into Web3: stay calm, execute fast, put the user first. As Crypto Integration Manager at One Finance (Malta), I designed the tokenomics and launch strategy for a crypto banking product — covering token supply, vesting schedules, emissions, utility, and chain selection.
               </p>
               <br />
               <p className="text-[16px] lg:text-[18px] leading-relaxed">
-                My flagship project is nexum — a decentralized freelance marketplace with on-chain escrow, dispute resolution, and job reviews secured entirely by smart contracts. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
+                My flagship project is nexum, a freelance marketplace with milestone escrow: clients fund each milestone up front and freelancers are paid on approval, with a dispute flow and an arbiter dashboard. The MVP is live; the Solidity escrow contract that will replace the backend escrow 1:1 is in development. I'm currently deepening my expertise in smart contract security, DeFi protocols (Uniswap, Aave, Curve), and account abstraction (ERC-4337).
               </p>
               <br />
               <p className="text-[16px] leading-relaxed lg:text-[18px]">
@@ -194,6 +208,7 @@ const Home = () => {
           <h2 className="font-inria text-text-strong text-[32px] leading-tight mb-5 text-left tracking-[2px]">
             Let's make it happen.
           </h2>
+          <DownloadCv className="mb-6" />
 
           <div className="flex md:flex-row md:items-start justify-between items-end gap-8">
 
@@ -230,23 +245,7 @@ const Home = () => {
             <div>
               <h3 className="font-inria text-text-strong text-[18px] mb-4">Say hello</h3>
               {/* <!-- Icons ---> */}
-              <ul className="flex gap-3 text-[32px] text-white">
-                <li>
-                  <a href="https://github.com/thuisdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <i className="devicon-github-original text-text-muted hover:text-brand/50 transition-colors duration-300"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://x.com/thuisdev" target="_blank" rel="noopener noreferrer" aria-label="X">
-                    <i className="devicon-twitter-original text-text-muted hover:text-brand/50 transition-colors duration-300"></i>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.linkedin.com/in/adrian-t-3b64172a4/?locale=de" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <i className="devicon-linkedin-plain text-text-muted hover:text-brand/50 transition-colors duration-300"></i>
-                  </a>
-                </li>
-              </ul>
+              <SocialLinks className="flex gap-3 text-[32px] text-white" />
             </div>
           </div>
         </div >
@@ -260,6 +259,7 @@ const Home = () => {
             <h2 className="font-inria text-text-strong text-[24px] lg:text-[28px] leading-tight text-left tracking-[2px]">
               Let's make it <br />happen.
             </h2>
+            <DownloadCv className="mt-6" />
           </div >
 
           {/* <!-- 2 --> */}
@@ -282,23 +282,7 @@ const Home = () => {
           {/* 3 */}
           < div className="flex-1 text-right flex flex-col justify-end mb-1 py-11" >
             <h3 className="font-inria text-text-strong text-[20px] lg:text-[22px] mb-4.5 mr-3">Say Hello</h3>
-            <ul className="flex gap-4 justify-end text-[32px] lg:text-[38px] text-white mr-3">
-              <li>
-                <a href="https://github.com/thuisdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <i className="devicon-github-original text-text-muted hover:text-brand/50 transition-colors duration-300"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://x.com/thuisdev" target="_blank" rel="noopener noreferrer" aria-label="X">
-                  <i className="devicon-twitter-original text-text-muted hover:text-brand/50 transition-colors duration-300"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/adrian-t-3b64172a4/?locale=de" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <i className="devicon-linkedin-plain text-text-muted hover:text-brand/50 transition-colors duration-300"></i>
-                </a>
-              </li>
-            </ul>
+            <SocialLinks className="flex gap-4 justify-end text-[32px] lg:text-[38px] text-white mr-3" />
           </div >
         </div >
       </section >

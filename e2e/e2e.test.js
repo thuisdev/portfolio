@@ -62,11 +62,16 @@ describe('E2E Tests - Portfolio & Blog Platform', () => {
             await loginAsAdmin();
 
             await driver.findElement(By.xpath("//button[text()='Logout']")).click();
-            await driver.wait(until.elementLocated(By.linkText('Login')), 5000);
+            await driver.wait(async () => {
+                const profileLinks = await driver.findElements(By.linkText('Profile'));
+                return profileLinks.length === 0;
+            }, 5000);
 
-            // After logout: Login link visible, Profile link gone
-            const loginLink = await driver.findElement(By.linkText('Login'));
-            expect(loginLink).toBeDefined();
+            const loginLinks = await driver.findElements(By.linkText('Login'));
+            expect(loginLinks).toHaveLength(0);
+
+            const signUpLinks = await driver.findElements(By.linkText('Sign Up'));
+            expect(signUpLinks).toHaveLength(0);
 
             const profileLinks = await driver.findElements(By.linkText('Profile'));
             expect(profileLinks).toHaveLength(0);

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import BlockchainBackground from "../components/BlockchainBackground"
+import DownloadCv from "../components/DownloadCv"
+import SocialLinks from "../components/SocialLinks"
 
 const Contact = () => {
   const [firstName, setFirstName] = useState('')
@@ -53,15 +55,12 @@ const Contact = () => {
 
               <a href="https://cal.com/adrian-thuis/30min?overlayCalendar=true"
                 target="_blank" rel="noopener noreferrer"
-                className="text-left block text-text-muted hover:text-white transition-colors duration-300 text-[14px] underline underline-offset-4 mb-10">
+                className="text-left block text-text-muted hover:text-white transition-colors duration-300 text-[14px] underline underline-offset-4 mb-6">
                 Book a 30min Call
               </a>
+              <DownloadCv className="mb-10" />
             </div>
-            <ul className="flex gap-6 text-[36px] md:text-[48px] justify-center md:justify-start">
-              <li><a href="https://github.com/thuisdev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i className="devicon-github-original text-text-muted hover:text-brand/50 transition-colors duration-300"></i></a></li>
-              <li><a href="https://x.com/thuisdev" target="_blank" rel="noopener noreferrer" aria-label="X"><i className="devicon-twitter-original text-text-muted hover:text-brand/50 transition-colors duration-300"></i></a></li>
-              <li><a href="https://www.linkedin.com/in/adrian-t-3b64172a4/?locale=de" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i className="devicon-linkedin-plain text-text-muted hover:text-brand/50 transition-colors duration-300"></i></a></li>
-            </ul>
+            <SocialLinks className="flex gap-6 text-[36px] md:text-[48px] justify-center md:justify-start" />
           </div>
 
           {/* Form */}
